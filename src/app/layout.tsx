@@ -5,6 +5,7 @@ import {
   Pinyon_Script,
   Source_Code_Pro,
 } from "next/font/google";
+import { Toaster } from "@/components/ui/toast";
 import "./globals.css";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -50,6 +51,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         {children}
+        <Toaster />
       </body>
     </html>
   );

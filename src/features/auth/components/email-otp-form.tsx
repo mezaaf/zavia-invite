@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { toast } from "@/components/ui/toast";
 import { authClient } from "@/features/auth/lib/auth-client";
 
 export function EmailOtpForm() {
@@ -33,12 +34,29 @@ export function EmailOtpForm() {
         type: "sign-in",
       });
       if (result.error) {
-        setError(result.error.message ?? "Gagal mengirim kode OTP.");
+        const message = result.error.message ?? "Gagal mengirim kode OTP.";
+        setError(message);
+        toast.add({
+          title: "Gagal mengirim OTP",
+          description: message,
+          type: "error",
+        });
         return;
       }
+      toast.add({
+        title: "Kode OTP terkirim",
+        description: `Periksa kotak masuk ${email.trim()}.`,
+        type: "success",
+      });
       setStep("otp");
     } catch {
-      setError("Terjadi kesalahan saat mengirim kode OTP.");
+      const message = "Terjadi kesalahan saat mengirim kode OTP.";
+      setError(message);
+      toast.add({
+        title: "Gagal mengirim OTP",
+        description: message,
+        type: "error",
+      });
     } finally {
       setIsPending(false);
     }
@@ -55,13 +73,31 @@ export function EmailOtpForm() {
         otp: otp.trim(),
       });
       if (result.error) {
-        setError(result.error.message ?? "Kode OTP tidak valid atau kedaluwarsa.");
+        const message =
+          result.error.message ?? "Kode OTP tidak valid atau kedaluwarsa.";
+        setError(message);
+        toast.add({
+          title: "Verifikasi gagal",
+          description: message,
+          type: "error",
+        });
         return;
       }
+      toast.add({
+        title: "Berhasil masuk",
+        description: "Mengarahkan ke dashboard Anda...",
+        type: "success",
+      });
       router.push("/dashboard");
       router.refresh();
     } catch {
-      setError("Terjadi kesalahan saat memverifikasi kode OTP.");
+      const message = "Terjadi kesalahan saat memverifikasi kode OTP.";
+      setError(message);
+      toast.add({
+        title: "Verifikasi gagal",
+        description: message,
+        type: "error",
+      });
     } finally {
       setIsPending(false);
     }
