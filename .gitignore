@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+bun.lockb
+
+# Next.js / Build
+.next/
+out/
+build/
+dist/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Testing / Coverage
+coverage/
+playwright-report/
+test-results/
+
+# Logs & Cache
+*.log
+npm-debug.log*
+.cache/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
