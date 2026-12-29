@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -8,7 +9,24 @@ import {
 } from "@/components/ui/card";
 import { requireCustomerSession } from "@/features/auth/lib/session";
 
-export default async function DashboardPage() {
+function DashboardSkeleton() {
+  return (
+    <div className="space-y-6">
+      <div className="h-10 w-64 animate-pulse rounded-[4px] bg-surface-container" />
+      <Card>
+        <CardHeader>
+          <div className="h-6 w-40 animate-pulse rounded-[4px] bg-surface-container" />
+          <div className="h-4 w-72 animate-pulse rounded-[4px] bg-surface-container" />
+        </CardHeader>
+        <CardContent>
+          <div className="h-4 w-56 animate-pulse rounded-[4px] bg-surface-container" />
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+async function DashboardContent() {
   const session = await requireCustomerSession();
 
   return (
@@ -39,5 +57,13 @@ export default async function DashboardPage() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={<DashboardSkeleton />}>
+      <DashboardContent />
+    </Suspense>
   );
 }

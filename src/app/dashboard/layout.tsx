@@ -1,12 +1,8 @@
-import { requireCustomerSession } from "@/features/auth/lib/session";
-
-export default async function DashboardLayout({
+export default function DashboardLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  await requireCustomerSession();
-
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-outline-variant bg-surface-container-lowest">

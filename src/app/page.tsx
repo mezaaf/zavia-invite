@@ -31,11 +31,20 @@ export default function HomePage() {
             Zavia Invite
           </Link>
           <div className="flex items-center gap-3">
-            <Button asChild variant="outline" size="sm">
-              <Link href="/login">Masuk</Link>
+            <Button
+              variant="outline"
+              size="sm"
+              nativeButton={false}
+              render={<Link href="/login" />}
+            >
+              Masuk
             </Button>
-            <Button asChild size="sm">
-              <Link href="/dashboard">Dashboard</Link>
+            <Button
+              size="sm"
+              nativeButton={false}
+              render={<Link href="/dashboard" />}
+            >
+              Dashboard
             </Button>
           </div>
         </div>
@@ -53,14 +62,21 @@ export default function HomePage() {
               terstruktur dengan pratinjau langsung, lalu tayangkan setelah sekali bayar.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg">
-                <Link href="/login">
-                  Mulai Gratis
-                  <ArrowUpRight />
-                </Link>
+              <Button
+                size="lg"
+                nativeButton={false}
+                render={<Link href="/login" />}
+              >
+                Mulai Gratis
+                <ArrowUpRight />
               </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link href="#paket">Lihat Package</Link>
+              <Button
+                variant="outline"
+                size="lg"
+                nativeButton={false}
+                render={<Link href="#paket" />}
+              >
+                Lihat Package
               </Button>
             </div>
           </div>

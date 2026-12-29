@@ -1,13 +1,10 @@
 import { Badge } from "@/components/ui/badge";
-import { requireAdminSession } from "@/features/auth/lib/session";
 
-export default async function AdminLayout({
+export default function AdminLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  await requireAdminSession();
-
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-outline-variant bg-primary text-primary-foreground">
