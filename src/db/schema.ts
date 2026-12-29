@@ -9,6 +9,7 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
+import { ADMIN_FEE_IDR } from "@/config/packages";
 import type { PackageEntitlements } from "@/types/domain";
 
 // ---------------------------------------------------------------------------
@@ -294,7 +295,7 @@ export const orders = pgTable(
       .notNull()
       .references(() => packages.id),
     packageAmountIdr: integer("package_amount_idr").notNull(),
-    adminFeeIdr: integer("admin_fee_idr").notNull().default(5000),
+    adminFeeIdr: integer("admin_fee_idr").notNull().default(ADMIN_FEE_IDR),
     totalAmountIdr: integer("total_amount_idr").notNull(),
     midtransOrderId: text("midtrans_order_id").notNull().unique(),
     snapToken: text("snap_token"),

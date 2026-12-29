@@ -26,5 +26,3 @@ const serverEnvSchema = z.object({
 export function getEnv() {
   return serverEnvSchema.parse(process.env);
 }
-
-export const env = getEnv();

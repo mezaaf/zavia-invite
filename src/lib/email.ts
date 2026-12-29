@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { getEnv } from "@/config/env";
 
 export interface SendOtpEmailParams {
   email: string;
@@ -7,11 +8,11 @@ export interface SendOtpEmailParams {
 }
 
 function getResendClient() {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
+  const { RESEND_API_KEY } = getEnv();
+  if (!RESEND_API_KEY) {
     return null;
   }
-  return new Resend(apiKey);
+  return new Resend(RESEND_API_KEY);
 }
 
 export async function sendOtpEmail({
@@ -19,8 +20,7 @@ export async function sendOtpEmail({
   otp,
   type,
 }: SendOtpEmailParams): Promise<void> {
-  const from =
-    process.env.RESEND_FROM_EMAIL ?? "Zavia Invite <no-reply@zaviainvite.id>";
+  const { NODE_ENV, RESEND_FROM_EMAIL } = getEnv();
   const subject =
     type === "sign-in"
       ? `Kode masuk Zavia Invite: ${otp}`
@@ -28,15 +28,15 @@ export async function sendOtpEmail({
 
   const resend = getResendClient();
   if (!resend) {
-    if (process.env.NODE_ENV !== "production") {
+    if (NODE_ENV !== "production") {
       console.info(`[Resend dev fallback] OTP for ${email} (${type}): ${otp}`);
       return;
     }
     throw new Error("RESEND_API_KEY is required in production to send OTP emails.");
   }
 
-  await resend.emails.send({
-    from,
+  const { error } = await resend.emails.send({
+    from: RESEND_FROM_EMAIL,
     to: email,
     subject,
     html: `
@@ -52,4 +52,8 @@ export async function sendOtpEmail({
       </div>
     `,
   });
+
+  if (error) {
+    throw new Error(`Failed to send OTP email via Resend: ${error.message}`);
+  }
 }

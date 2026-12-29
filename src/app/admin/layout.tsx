@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 import { requireAdminSession } from "@/features/auth/lib/session";
 
 export default async function AdminLayout({
@@ -14,9 +15,9 @@ export default async function AdminLayout({
           <span className="font-display text-2xl font-semibold">
             Zavia Invite
           </span>
-          <span className="rounded-full bg-primary-container px-3 py-1 text-xs font-bold text-on-primary-container">
+          <Badge className="bg-primary-container text-on-primary-container">
             Admin
-          </span>
+          </Badge>
         </div>
       </header>
       <main className="mx-auto max-w-[1280px] px-5 py-10 md:px-16">

@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { authClient } from "../lib/auth-client";
+import { authClient } from "@/features/auth/lib/auth-client";
 
 export function EmailOtpForm() {
   const router = useRouter();
@@ -67,6 +67,12 @@ export function EmailOtpForm() {
     }
   }
 
+  const errorBanner = error ? (
+    <p className="rounded-[4px] bg-error-container px-3 py-2 text-xs text-on-error-container">
+      {error}
+    </p>
+  ) : null;
+
   return (
     <Card className="w-full max-w-md border-outline-variant bg-surface-container-lowest">
       <CardHeader className="space-y-2">
@@ -94,11 +100,7 @@ export function EmailOtpForm() {
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
-            {error ? (
-              <p className="rounded-[4px] bg-error-container px-3 py-2 text-xs text-on-error-container">
-                {error}
-              </p>
-            ) : null}
+            {errorBanner}
             <Button type="submit" className="w-full" disabled={isPending}>
               {isPending ? "Mengirim kode..." : "Kirim Kode OTP"}
             </Button>
@@ -120,11 +122,7 @@ export function EmailOtpForm() {
                 onChange={(e) => setOtp(e.target.value)}
               />
             </div>
-            {error ? (
-              <p className="rounded-[4px] bg-error-container px-3 py-2 text-xs text-on-error-container">
-                {error}
-              </p>
-            ) : null}
+            {errorBanner}
             <Button type="submit" className="w-full" disabled={isPending}>
               {isPending ? "Memverifikasi..." : "Masuk ke Dashboard"}
             </Button>
