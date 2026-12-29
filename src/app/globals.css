@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+:root {
+  /* Core DESIGN.md palette */
+  --zavia-primary: #4f1122;
+  --zavia-on-primary: #ffffff;
+  --zavia-primary-container: #6b2737;
+  --zavia-on-primary-container: #ffd9de;
+
+  --zavia-secondary: #496457;
+  --zavia-on-secondary: #ffffff;
+  --zavia-secondary-container: #cbead9;
+  --zavia-on-secondary-container: #1b352a;
+
+  --zavia-tertiary: #3d2200;
+  --zavia-on-tertiary: #ffffff;
+  --zavia-tertiary-container: #ffeedf;
+  --zavia-on-tertiary-container: #482900;
+
+  --zavia-accent: #b8864d;
+  --zavia-success: #1e6b43;
+  --zavia-on-success: #ffffff;
+  --zavia-warning: #9a6700;
+  --zavia-on-warning: #ffffff;
+
+  --zavia-error: #ba1a1a;
+  --zavia-on-error: #ffffff;
+  --zavia-error-container: #ffdad6;
+  --zavia-on-error-container: #93000a;
+
+  --zavia-background: #fff8f7;
+  --zavia-on-background: #211a1b;
+  --zavia-surface: #fff8f7;
+  --zavia-surface-dim: #e5d7d7;
+  --zavia-surface-bright: #fff8f7;
+  --zavia-surface-container-lowest: #ffffff;
+  --zavia-surface-container-low: #fff0f1;
+  --zavia-surface-container: #faeaeb;
+  --zavia-surface-container-high: #f4e5e6;
+  --zavia-surface-container-highest: #eedfe0;
+  --zavia-on-surface: #211a1b;
+  --zavia-surface-variant: #f5dddf;
+  --zavia-on-surface-variant: #534345;
+  --zavia-outline: #867275;
+  --zavia-outline-variant: #d8c1c3;
+  --zavia-inverse-surface: #372e2f;
+  --zavia-inverse-on-surface: #fcedee;
+  --zavia-inverse-primary: #ffb2be;
+
+  /* shadcn/ui semantic CSS variables mapped to DESIGN.md */
+  --radius: 0.25rem; /* 4px DEFAULT button radius */
+  --background: #fff8f7;
+  --foreground: #211a1b;
+  --card: #ffffff;
+  --card-foreground: #211a1b;
+  --popover: #ffffff;
+  --popover-foreground: #211a1b;
+  --primary: #4f1122;
+  --primary-foreground: #ffffff;
+  --secondary: #496457;
+  --secondary-foreground: #ffffff;
+  --muted: #faeaeb;
+  --muted-foreground: #534345;
+  --accent: #ffeedf;
+  --accent-foreground: #482900;
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
+  --border: #d8c1c3;
+  --input: #867275;
+  --ring: #4f1122;
+}
+
+@theme inline {
+  /* Semantic shadcn tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Extended Zavia surface & status tokens */
+  --color-primary-container: var(--zavia-primary-container);
+  --color-on-primary-container: var(--zavia-on-primary-container);
+  --color-secondary-container: var(--zavia-secondary-container);
+  --color-on-secondary-container: var(--zavia-on-secondary-container);
+  --color-tertiary: var(--zavia-tertiary);
+  --color-on-tertiary: var(--zavia-on-tertiary);
+  --color-tertiary-container: var(--zavia-tertiary-container);
+  --color-on-tertiary-container: var(--zavia-on-tertiary-container);
+  --color-bronze: var(--zavia-accent);
+  --color-success: var(--zavia-success);
+  --color-on-success: var(--zavia-on-success);
+  --color-warning: var(--zavia-warning);
+  --color-on-warning: var(--zavia-on-warning);
+  --color-error-container: var(--zavia-error-container);
+  --color-on-error-container: var(--zavia-on-error-container);
+  --color-surface: var(--zavia-surface);
+  --color-surface-dim: var(--zavia-surface-dim);
+  --color-surface-container-lowest: var(--zavia-surface-container-lowest);
+  --color-surface-container-low: var(--zavia-surface-container-low);
+  --color-surface-container: var(--zavia-surface-container);
+  --color-surface-container-high: var(--zavia-surface-container-high);
+  --color-surface-container-highest: var(--zavia-surface-container-highest);
+  --color-surface-variant: var(--zavia-surface-variant);
+  --color-on-surface-variant: var(--zavia-on-surface-variant);
+  --color-outline: var(--zavia-outline);
+  --color-outline-variant: var(--zavia-outline-variant);
+
+  /* Typography */
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-display: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, serif;
+  --font-mono: var(--font-source-code-pro), "Source Code Pro", ui-monospace, monospace;
+  --font-script: var(--font-pinyon-script), "Pinyon Script", cursive;
+
+  /* Shapes */
+  --radius-sm: 2px;
+  --radius-DEFAULT: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
