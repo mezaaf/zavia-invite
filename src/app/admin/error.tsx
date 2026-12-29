@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { ErrorFallback } from "@/components/error-fallback";
-import { toast } from "@/components/ui/toast";
 
 export default function AdminError({
   error,
@@ -13,11 +12,6 @@ export default function AdminError({
 }) {
   useEffect(() => {
     console.error("Admin error:", error);
-    toast.add({
-      title: "Gagal memuat panel admin",
-      description: "Silakan coba kembali beberapa saat lagi.",
-      type: "error",
-    });
   }, [error]);
 
   return (

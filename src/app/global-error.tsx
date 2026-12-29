@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { toast } from "@/components/ui/toast";
 
 export default function GlobalError({
   error,
@@ -12,11 +11,6 @@ export default function GlobalError({
 }) {
   useEffect(() => {
     console.error("Global app error:", error);
-    toast.add({
-      title: "Terjadi kesalahan aplikasi",
-      description: "Silakan muat ulang atau coba kembali.",
-      type: "error",
-    });
   }, [error]);
 
   return (
